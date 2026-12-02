@@ -5,3 +5,8 @@ dist/
 
 # Local credential notes
 claude-creds.txt
+
+# Local machine files (never commit)
+install.cmd
+prompt.txt
+*.local.md

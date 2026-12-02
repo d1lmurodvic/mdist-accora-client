@@ -1,0 +1,60 @@
+.page { display: flex; flex-direction: column; gap: var(--space-6); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.kpi { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.kpiLabel { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--text-body-sm); font-weight: 500; color: var(--color-text-secondary); }
+.kpiIcon {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-sm);
+  color: var(--color-primary); background: var(--color-primary-soft);
+}
+.kpiValue { font: var(--text-number-lg); color: var(--color-text-primary); letter-spacing: -0.02em; }
+.kpiHint { font: var(--text-caption); color: var(--color-text-tertiary); }
+
+.cap { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+.capTrack { height: 6px; border-radius: 999px; background: var(--color-surface-muted); overflow: hidden; }
+.capFill { display: block; height: 100%; border-radius: inherit; background: var(--color-primary); transition: width var(--duration-fast) var(--ease-out); }
+.capHigh { background: var(--color-warning); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: var(--space-4); align-items: start; }
+.members, .usage { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+
+.member { display: inline-flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.memberText { display: flex; flex-direction: column; min-width: 0; }
+.memberName { font-weight: 600; color: var(--color-text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.memberEmail { font: var(--text-caption); color: var(--color-text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.muted { color: var(--color-text-tertiary); font: var(--text-body-sm); }
+
+.chart { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2); height: 168px; align-items: end; }
+.barCol { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); height: 100%; min-width: 0; }
+.barValue { min-height: 1em; font: var(--text-caption); color: var(--color-text-secondary); }
+.barTrack {
+  flex: 1; width: 100%; max-width: 28px; display: flex; flex-direction: column-reverse;
+  border-radius: var(--radius-sm); background: var(--color-surface-muted); overflow: hidden;
+}
+.barAssistant, .barDocument { display: block; width: 100%; transition: height var(--duration-fast) var(--ease-out); }
+.barAssistant { background: var(--color-primary); }
+.barDocument { background: var(--color-info); opacity: 0.55; }
+.barDay { font: var(--text-caption); color: var(--color-text-tertiary); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-4); font: var(--text-caption); color: var(--color-text-secondary); }
+.legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.swatchAssistant, .swatchDocument { width: 10px; height: 10px; border-radius: 3px; }
+.swatchAssistant { background: var(--color-primary); }
+.swatchDocument { background: var(--color-info); opacity: 0.55; }
+
+.providers { border-top: 1px solid var(--color-divider); padding-top: var(--space-4); }
+.providersTitle { margin: 0 0 var(--space-2); font: var(--text-body-sm); font-weight: 600; color: var(--color-text-secondary); }
+.providerList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.providerList li { display: flex; justify-content: space-between; padding: var(--space-2) 0; font: var(--text-body-sm); color: var(--color-text-primary); }
+.providerList li + li { border-top: 1px solid var(--color-divider); }
+
+@media (max-width: 1199px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 339px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capFill, .barAssistant, .barDocument { transition: none; }
+}

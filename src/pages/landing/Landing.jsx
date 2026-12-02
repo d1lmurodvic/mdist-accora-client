@@ -13,8 +13,8 @@ import styles from './Landing.module.css';
  */
 export default function Landing() {
   useEffect(() => {
-    document.title = 'Accora — Invoice and receipt processing';
-    return () => { document.title = 'Accora'; };
+    document.title = 'Accora IFRSmart — Invoice and receipt processing';
+    return () => { document.title = 'Accora IFRSmart'; };
   }, []);
 
   return (

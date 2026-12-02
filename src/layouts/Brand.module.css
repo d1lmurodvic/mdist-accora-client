@@ -6,3 +6,6 @@
 
 /* In the tablet icon rail only the mark fits. */
 @media (max-width: 1199px) { .railWord { display: none; } }
+
+/* Product name beside the wordmark: same line, quieter weight, so "Accora IFRSmart" reads as one name. */
+.product { margin-left: 0.35em; font-weight: 600; color: var(--color-text-secondary); letter-spacing: -0.01em; }

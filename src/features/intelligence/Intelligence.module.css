@@ -90,3 +90,7 @@
 .seeLink { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font: var(--text-caption); color: var(--color-primary); text-decoration: none; }
 .spaced { margin-top: var(--space-5); }
 .scopeList li { display: flex; align-items: flex-start; gap: 8px; } .scopeList svg { flex: none; margin-top: 2px; }
+
+/* Settings > Members: the person cell, matching the Owner panel. */
+.memberCell { display: inline-flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.memberText { display: flex; flex-direction: column; min-width: 0; }

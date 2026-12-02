@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { KeyRound, Save, Trash2, RotateCcw } from 'lucide-react';
-import { PageHeader } from '../../components/ui/Page.jsx';
+import { Avatar, PageHeader } from '../../components/ui/Page.jsx';
+import { DataTable } from '../../components/ui/Table.jsx';
 import { Tabs } from '../../components/ui/Menu.jsx';
 import { Card, CardHeader } from '../../components/ui/Card.jsx';
 import { Button } from '../../components/ui/Button.jsx';
@@ -219,35 +220,40 @@ function Members({ canManage }) {
   return (
     <Card>
       <CardHeader title="Members" description="People with access to this company. Owners manage accounts, categories, rules and settings." />
-      <div className={styles.tableWrap}>
-        <table className={styles.table}>
-          <thead><tr><th>Name</th><th>Role</th><th>Joined</th></tr></thead>
-          <tbody>
-            {members.data.map((m) => (
-              <tr key={m.id}>
-                <td><strong>{m.user.name}</strong>{m.user.id === user?.id ? ' (you)' : ''}<div className={styles.meta}>{m.user.email}</div></td>
-                <td>
-                  {canManage ? (
-                    <Select
-                      aria-label={`Role of ${m.user.name}`}
-                      value={m.role}
-                      disabled={setRole.isPending}
-                      onChange={(e) => setRole.mutate({ id: m.id, role: e.target.value }, {
-                        onSuccess: () => toast.success('Role changed'),
-                        onError: (error) => toast.error('Role not changed', error.kind === 'unprocessable' ? error.message : describeError(error)),
-                      })}
-                    >
-                      <option value="owner">Owner</option>
-                      <option value="member">Member</option>
-                    </Select>
-                  ) : <Badge>{m.role === 'owner' ? 'Owner' : 'Member'}</Badge>}
-                </td>
-                <td>{formatDate(m.createdAt.slice(0, 10))}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <DataTable
+        caption="Members of this company"
+        rows={members.data}
+        columns={[
+          {
+            key: 'name', header: 'Name', render: (m) => (
+              <span className={styles.memberCell}>
+                <Avatar name={m.user.name} size={32} />
+                <span className={styles.memberText}>
+                  <strong>{m.user.name}{m.user.id === user?.id ? ' (you)' : ''}</strong>
+                  <span className={styles.meta}>{m.user.email}</span>
+                </span>
+              </span>
+            ),
+          },
+          {
+            key: 'role', header: 'Role', width: '180px', render: (m) => (canManage ? (
+              <Select
+                aria-label={`Role of ${m.user.name}`}
+                value={m.role}
+                disabled={setRole.isPending}
+                onChange={(e) => setRole.mutate({ id: m.id, role: e.target.value }, {
+                  onSuccess: () => toast.success('Role changed'),
+                  onError: (error) => toast.error('Role not changed', error.kind === 'unprocessable' ? error.message : describeError(error)),
+                })}
+              >
+                <option value="owner">Owner</option>
+                <option value="member">Member</option>
+              </Select>
+            ) : <Badge tone={m.role === 'owner' ? 'primary' : 'neutral'}>{m.role === 'owner' ? 'Owner' : 'Member'}</Badge>),
+          },
+          { key: 'createdAt', header: 'Joined', render: (m) => formatDate(m.createdAt.slice(0, 10)) },
+        ]}
+      />
       <p className={styles.meta}>Inviting new members is not available yet.</p>
     </Card>
   );

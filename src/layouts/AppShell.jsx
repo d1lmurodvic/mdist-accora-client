@@ -12,7 +12,7 @@ import { Avatar } from '../components/ui/Page.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
 import { PageSkeleton } from '../components/ui/Feedback.jsx';
 import { local } from '../lib/storage.js';
-import { MOBILE_PRIMARY, NAV_GROUPS, NAV_ITEMS, titleFor } from './navigation.js';
+import { MOBILE_PRIMARY, NAV_ITEMS, navGroupsFor, navItemsFor, titleFor } from './navigation.js';
 import { Brand } from './Brand.jsx';
 import { AssistantLauncher } from '../features/assistant/AssistantLauncher.jsx';
 import styles from './AppShell.module.css';
@@ -28,6 +28,9 @@ export function AppShell({ preview = false, children }) {
   const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(() => local.get(COLLAPSE_KEY) === '1');
   const [moreOpen, setMoreOpen] = useState(false);
+  const { role } = useAuth();
+  const groups = navGroupsFor(role);
+  const moreItems = navItemsFor(role).filter((item) => !MOBILE_PRIMARY.includes(item.to));
 
   useEffect(() => { setMoreOpen(false); }, [pathname]);
   const toggleCollapsed = () => setCollapsed((value) => { local.set(COLLAPSE_KEY, value ? '0' : '1'); return !value; });
@@ -41,7 +44,7 @@ export function AppShell({ preview = false, children }) {
           <Brand compact={collapsed} rail />
         </div>
         <nav className={styles.nav}>
-          {NAV_GROUPS.map((group) => (
+          {groups.map((group) => (
             <div key={group.id} className={styles.group}>
               {group.label && <p className={styles.groupLabel}>{group.label}</p>}
               <ul className={styles.list}>
@@ -90,7 +93,7 @@ export function AppShell({ preview = false, children }) {
 
       <Drawer open={moreOpen} onClose={() => setMoreOpen(false)} title="More">
         <ul className={styles.moreList}>
-          {NAV_ITEMS.filter((item) => !MOBILE_PRIMARY.includes(item.to)).map((item) => (
+          {moreItems.map((item) => (
             <li key={item.to}>
               <NavLink to={item.to} className={({ isActive }) => `${styles.moreLink} ${isActive ? styles.active : ''}`}>
                 <item.icon size={20} aria-hidden="true" />

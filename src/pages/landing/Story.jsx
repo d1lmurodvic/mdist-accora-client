@@ -76,7 +76,7 @@ const CAPABILITIES = [
   { icon: FileText, title: 'Customer invoices', text: 'Create and manage customer invoices, follow due dates and track payments.' },
   { icon: LineChart, title: 'Reports', text: 'Understand profit and loss, cash flow and expense breakdowns from your financial records.' },
   { icon: TrendingUp, title: 'Forecast', text: 'See expected income, expenses and future cash balance, with the assumptions behind the projection.' },
-  { icon: Users, title: 'Accountant access', text: 'Planned: a simple way for your business and accountant to work with the same financial information.', wide: true },
+  { icon: Users, title: 'Accountant access', text: 'Request an accountant from inside the app. You see exactly which figures would be shared before anything is sent.', wide: true },
 ];
 
 export function Capabilities() {
