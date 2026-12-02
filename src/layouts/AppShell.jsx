@@ -14,6 +14,7 @@ import { PageSkeleton } from '../components/ui/Feedback.jsx';
 import { local } from '../lib/storage.js';
 import { MOBILE_PRIMARY, NAV_GROUPS, NAV_ITEMS, titleFor } from './navigation.js';
 import { Brand } from './Brand.jsx';
+import { AssistantLauncher } from '../features/assistant/AssistantLauncher.jsx';
 import styles from './AppShell.module.css';
 
 const COLLAPSE_KEY = 'accora.sidebar';
@@ -84,6 +85,8 @@ export function AppShell({ preview = false, children }) {
           <span>More</span>
         </button>
       </nav>
+
+      {!preview && <AssistantLauncher />}
 
       <Drawer open={moreOpen} onClose={() => setMoreOpen(false)} title="More">
         <ul className={styles.moreList}>

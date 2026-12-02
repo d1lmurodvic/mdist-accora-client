@@ -1,10 +1,13 @@
 import {
-  Calculator, FileText, FileScan, LayoutDashboard, LineChart, Receipt, Settings, Sparkles, UserCheck,
+  Calculator, FileText, FileScan, LayoutDashboard, Lightbulb, LineChart, Receipt, Settings, Sparkles, UserCheck,
 } from 'lucide-react';
 
 /** Shared navigation for desktop and mobile (mobile: primary items in the bottom bar, the rest in "More"). */
 export const NAV_GROUPS = [
-  { id: 'overview', label: null, items: [{ to: '/app/dashboard', label: 'Overview', icon: LayoutDashboard }] },
+  { id: 'overview', label: null, items: [
+    { to: '/app/dashboard', label: 'Overview', icon: LayoutDashboard },
+    { to: '/app/assistant', label: 'AI Assistant', icon: Sparkles },
+  ] },
   { id: 'manage', label: 'Workspace', items: [
     { to: '/app/documents', label: 'Documents', icon: FileScan },
     { to: '/app/transactions', label: 'Transactions', icon: Receipt },
@@ -12,7 +15,7 @@ export const NAV_GROUPS = [
     { to: '/app/reports', label: 'Reports', icon: LineChart },
   ] },
   { id: 'insight', label: 'Insights', items: [
-    { to: '/app/intelligence', label: 'Intelligence', icon: Sparkles },
+    { to: '/app/intelligence', label: 'Intelligence', icon: Lightbulb },
     { to: '/app/tax', label: 'Tax', icon: Calculator },
     { to: '/app/accountant', label: 'Accountant', icon: UserCheck },
   ] },

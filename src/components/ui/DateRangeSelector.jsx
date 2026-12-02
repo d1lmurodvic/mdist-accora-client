@@ -22,6 +22,7 @@ export const PERIOD_PRESETS = [
   { id: 'this_quarter', label: 'This quarter' },
   { id: 'this_year', label: 'This year' },
   { id: 'last_30_days', label: 'Last 30 days' },
+  { id: 'last_3_months', label: 'Last 3 months' },
 ];
 
 function nextDay(isoDate) {

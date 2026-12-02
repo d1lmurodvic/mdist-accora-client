@@ -1,5 +1,5 @@
 import { forwardRef, useId } from 'react';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import styles from './Field.module.css';
 
 /** Label, hint and error around one control; wires ids for accessibility. */
@@ -31,14 +31,8 @@ export const Textarea = forwardRef(function Textarea({ className = '', rows = 4,
   return <textarea ref={ref} rows={rows} className={`${styles.control} ${styles.textarea} ${className}`} {...props} />;
 });
 
-export const Select = forwardRef(function Select({ className = '', children, ...props }, ref) {
-  return (
-    <div className={`${styles.selectWrap} ${className}`}>
-      <select ref={ref} className={`${styles.control} ${styles.select}`} {...props}>{children}</select>
-      <ChevronDown className={styles.selectIcon} size={16} aria-hidden="true" />
-    </div>
-  );
-});
+/** Custom select (no native dropdown): see Select.jsx. Same props as <select>. */
+export { Select } from './Select.jsx';
 
 export function Checkbox({ label, className = '', ...props }) {
   return (

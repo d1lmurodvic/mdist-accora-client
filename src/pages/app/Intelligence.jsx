@@ -5,7 +5,8 @@ import { DateRangeSelector } from '../../components/ui/DateRangeSelector.jsx';
 import { usePeriodParam } from '../../features/dashboard/api.js';
 import { AnomaliesPanel, InsightsPanel } from '../../features/intelligence/Findings.jsx';
 import { ForecastPanel, HealthPanel } from '../../features/intelligence/Outlook.jsx';
-import { AssistantPanel } from '../../features/intelligence/Assistant.jsx';
+import { AiChat } from '../../features/assistant/AiChat.jsx';
+import assistantStyles from '../../features/assistant/AssistantPage.module.css';
 import styles from '../../features/reports/Reports.module.css';
 
 const TABS = [
@@ -47,7 +48,7 @@ export default function Intelligence() {
       {tab === 'anomalies' && <AnomaliesPanel period={period} />}
       {tab === 'forecast' && <ForecastPanel horizon={horizon} onHorizon={(h) => update({ horizon: h === 30 ? null : h })} />}
       {tab === 'health' && <HealthPanel period={period} />}
-      {tab === 'assistant' && <AssistantPanel />}
+      {tab === 'assistant' && <div className={assistantStyles.frame}><AiChat /></div>}
     </>
   );
 }

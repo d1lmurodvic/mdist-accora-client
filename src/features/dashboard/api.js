@@ -12,12 +12,12 @@ const PRESET_IDS = new Set(PERIOD_PRESETS.map((preset) => preset.id));
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 /** The selected period lives in the URL (?period=…), so it survives reloads and can be shared. */
-export function usePeriodParam() {
+export function usePeriodParam(fallback = 'this_month') {
   const [params, setParams] = useSearchParams();
   const period = params.get('period');
   const value = period === 'custom' && ISO.test(params.get('periodStart') ?? '') && ISO.test(params.get('periodEnd') ?? '')
     ? { period: 'custom', periodStart: params.get('periodStart'), periodEnd: params.get('periodEnd') }
-    : { period: PRESET_IDS.has(period) ? period : 'this_month' };
+    : { period: PRESET_IDS.has(period) ? period : fallback };
   const setValue = (next) => {
     setParams((current) => {
       const search = new URLSearchParams(current);

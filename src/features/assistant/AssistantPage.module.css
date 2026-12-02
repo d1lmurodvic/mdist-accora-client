@@ -1,0 +1,15 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  height: min(720px, calc(100dvh - 240px));
+  min-height: 460px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .frame { height: calc(100dvh - var(--mobile-nav-height) - 220px); min-height: 420px; border-radius: var(--radius-card-sm); }
+}

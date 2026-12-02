@@ -23,7 +23,21 @@ export function onUnauthorized(listener) {
   return () => unauthorizedListeners.delete(listener);
 }
 
-function buildUrl(path, query) {
+/**
+ * Client-only period presets the API does not know, sent as a custom range.
+ * last_3_months: this calendar month and the two before it (end exclusive).
+ */
+function expandPeriod(query) {
+  if (query?.period !== 'last_3_months') return query;
+  const now = new Date();
+  const iso = (y, m) => new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
+  const { period, ...rest } = query;
+  void period;
+  return { ...rest, period: 'custom', periodStart: iso(now.getFullYear(), now.getMonth() - 2), periodEnd: iso(now.getFullYear(), now.getMonth() + 1) };
+}
+
+function buildUrl(path, rawQuery) {
+  const query = expandPeriod(rawQuery);
   const url = `${BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
   if (!query) return url;
   const params = new URLSearchParams();

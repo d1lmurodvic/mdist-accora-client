@@ -18,7 +18,8 @@ import styles from './Dashboard.module.css';
 
 /** Balance, income, expenses and the cash trend for the period: every figure as the API returned it. */
 function Overview() {
-  const [period, setPeriod] = usePeriodParam();
+  // Default: the last 3 months, so a new or demo workspace opens on a meaningful picture.
+  const [period, setPeriod] = usePeriodParam('last_3_months');
   const summary = useDashboard(period);
   const cash = useCashSeries(period);
   const d = summary.data;

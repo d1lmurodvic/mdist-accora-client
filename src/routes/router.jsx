@@ -14,6 +14,7 @@ const Dashboard = lazy(() => import('../pages/app/Dashboard.jsx'));
 const Transactions = lazy(() => import('../pages/app/Transactions.jsx'));
 const Invoices = lazy(() => import('../pages/app/Invoices.jsx'));
 const Intelligence = lazy(() => import('../pages/app/Intelligence.jsx'));
+const Assistant = lazy(() => import('../pages/app/Assistant.jsx'));
 const Tax = lazy(() => import('../pages/app/Tax.jsx'));
 const Accountant = lazy(() => import('../pages/app/Accountant.jsx'));
 const Notifications = lazy(() => import('../pages/app/Notifications.jsx'));
@@ -55,6 +56,7 @@ export const router = createBrowserRouter([
           { path: 'documents', element: <Documents /> },
           { path: 'reports', element: <Reports /> },
           { path: 'intelligence', element: <Intelligence /> },
+          { path: 'assistant', element: <Assistant /> },
           { path: 'tax', element: <Tax /> },
           { path: 'accountant', element: <Accountant /> },
           { path: 'notifications', element: <Notifications /> },
