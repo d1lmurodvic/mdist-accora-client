@@ -5,12 +5,12 @@ import {
 /** Shared navigation for desktop and mobile (mobile: primary items in the bottom bar, the rest in "More"). */
 export const NAV_GROUPS = [
   { id: 'overview', label: null, items: [
-    { to: '/app/dashboard', label: 'Overview', icon: LayoutDashboard },
+    { to: '/app/dashboard', label: 'Overview', short: 'Home', icon: LayoutDashboard },
     { to: '/app/assistant', label: 'AI Assistant', icon: Sparkles },
   ] },
   { id: 'manage', label: 'Workspace', items: [
-    { to: '/app/documents', label: 'Documents', icon: FileScan },
-    { to: '/app/transactions', label: 'Transactions', icon: Receipt },
+    { to: '/app/documents', label: 'Documents', short: 'Docs', icon: FileScan },
+    { to: '/app/transactions', label: 'Transactions', short: 'Txns', icon: Receipt },
     { to: '/app/invoices', label: 'Invoices', icon: FileText },
     { to: '/app/reports', label: 'Reports', icon: LineChart },
   ] },

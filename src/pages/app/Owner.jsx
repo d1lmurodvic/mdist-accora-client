@@ -12,6 +12,8 @@ import styles from './Owner.module.css';
 
 const PROVIDER_NAMES = { gemini: 'Gemini', groq: 'Groq', openrouter: 'OpenRouter', google_document_ai: 'Google Document AI', free_chain: 'Free AI chain', unknown: 'Unknown' };
 const providerName = (id) => PROVIDER_NAMES[id] ?? id;
+/** Only the models that actually answer; the chain itself (free_chain) is not a provider. */
+const REAL_PROVIDERS = new Set(['gemini', 'groq', 'openrouter']);
 const count = (n) => Number(n ?? 0).toLocaleString('en-US');
 const plural = (n, one, many) => `${count(n)} ${n === 1 ? one : many}`;
 
@@ -113,7 +115,7 @@ export default function Owner() {
             {overview.isPending ? Array.from({ length: 4 }, (_, i) => <CardSkeleton key={i} />) : (
               <>
                 <Kpi icon={Users} label="Members" value={count(d.members.length)} hint={`${plural(d.members.filter((m) => m.role === 'owner').length, 'owner', 'owners')} · ${plural(d.members.filter((m) => m.role !== 'owner').length, 'member', 'members')}`} />
-                <Kpi icon={FileScan} label="Documents" value={count(d.documents.total)} hint={`${count(d.documents.ready)} ready · ${count(d.documents.processing)} reading · ${count(d.documents.failed)} failed`} />
+                <Kpi icon={FileScan} label="Documents" value={count(d.documents.total)} hint={`${count(d.documents.ready)} ready · ${count(d.documents.processing)} reading · ${count(d.documents.failed)} need review`} />
                 <Kpi icon={Receipt} label="Transactions" value={count(d.transactions.total)} hint="All recorded, any date" />
                 <Kpi icon={Bot} label="AI calls today" value={count(d.ai.today)} hint={`${count(d.ai.last7Days)} in the last 7 days`}>
                   <div className={styles.cap}>
@@ -146,9 +148,9 @@ export default function Owner() {
                   <UsageChart daily={d.ai.daily} />
                   <div className={styles.providers}>
                     <h3 className={styles.providersTitle}>By provider</h3>
-                    {d.ai.byProvider.length ? (
+                    {d.ai.byProvider.some((p) => REAL_PROVIDERS.has(p.provider)) ? (
                       <ul className={styles.providerList}>
-                        {d.ai.byProvider.map((p) => (
+                        {d.ai.byProvider.filter((p) => REAL_PROVIDERS.has(p.provider)).map((p) => (
                           <li key={p.provider}><span>{providerName(p.provider)}</span><span className="tabular">{count(p.count)}</span></li>
                         ))}
                       </ul>

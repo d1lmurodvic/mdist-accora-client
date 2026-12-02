@@ -77,9 +77,9 @@ export function AppShell({ preview = false, children }) {
         {MOBILE_PRIMARY.map((to) => {
           const item = NAV_ITEMS.find((entry) => entry.to === to);
           return (
-            <NavLink key={to} to={to} className={({ isActive }) => `${styles.mobileLink} ${isActive ? styles.mobileActive : ''}`}>
+            <NavLink key={to} to={to} aria-label={item.short ? item.label : undefined} className={({ isActive }) => `${styles.mobileLink} ${isActive ? styles.mobileActive : ''}`}>
               <item.icon size={20} aria-hidden="true" />
-              <span>{item.label}</span>
+              <span>{item.short ?? item.label}</span>
             </NavLink>
           );
         })}

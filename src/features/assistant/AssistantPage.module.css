@@ -11,5 +11,6 @@
 }
 
 @media (max-width: 767px) {
-  .frame { height: calc(100dvh - var(--mobile-nav-height) - 220px); min-height: 420px; border-radius: var(--radius-card-sm); }
+  /* Fits between the page title and the bottom nav, so the input is always above the nav (keyboard shrinks dvh too). */
+  .frame { height: calc(100dvh - var(--mobile-nav-height) - var(--assistant-top, 236px) - env(safe-area-inset-bottom)); min-height: 320px; border-radius: var(--radius-card-sm); }
 }

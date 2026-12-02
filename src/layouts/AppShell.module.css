@@ -171,7 +171,8 @@
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: clamp(var(--space-6), 3vw, var(--space-10)) var(--page-gutter) var(--space-16);
+  /* Bottom: clearance for the floating Ask AI button (24px offset + 52px button + gap). */
+  padding: clamp(var(--space-6), 3vw, var(--space-10)) var(--page-gutter) 112px;
   outline: none;
   animation: enter var(--duration-slow) var(--ease-out);
 }
@@ -214,7 +215,8 @@
   .company,
   .hideSm { display: none; }
   .headerTitle { font-size: 1rem; }
-  .content { padding-bottom: calc(var(--mobile-nav-height) + var(--space-10) + env(safe-area-inset-bottom)); }
+  /* Room for the bottom nav AND the floating Ask AI button above it, so the last content is never covered. */
+  .content { padding-bottom: calc(var(--mobile-nav-height) + 96px + env(safe-area-inset-bottom)); }
 
   .mobileNav {
     position: fixed;
