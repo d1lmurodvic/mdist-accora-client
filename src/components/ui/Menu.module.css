@@ -104,7 +104,8 @@
 .tab[aria-selected='true'] { background: var(--color-surface); color: var(--color-text-primary); box-shadow: var(--shadow-sm); }
 .count { font: var(--text-caption); color: var(--color-text-tertiary); }
 
-/* On phones every tab stays visible: wrap instead of a hidden horizontal scroll. */
+/* On phones tabs stay on one row and scroll sideways (wrapping broke the layout on iOS). */
 @media (max-width: 639px) {
-  .tabs { flex-wrap: wrap; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab { flex: none; }
 }

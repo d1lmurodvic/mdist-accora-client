@@ -7,7 +7,15 @@
 .document > svg { flex: none; color: var(--color-primary); }
 .filename { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--text-body-sm); font-weight: 600; }
 .transactions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); font-weight: 600; }
+.overview { display: grid; gap: var(--space-5); }
+.overviewHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.overviewHead .heading { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+.chartBox { height: 240px; margin-top: var(--space-4); }
+@media (max-width: 1099px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) {
+  .stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .chartBox { height: 200px; }
   .document { flex-wrap: wrap; }
   .filename { flex-basis: calc(100% - 40px); }
   .document > :last-child { margin-left: auto; }

@@ -26,6 +26,26 @@ export function DocumentStatus({ document }) {
   );
 }
 
+/** Shown while the AI reads a document: a live timer, so a 7–30 s wait never looks frozen. */
+export function AiReading() {
+  const [origin] = useState(() => Date.now());
+  const [now, setNow] = useState(origin);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const seconds = Math.max(0, Math.round((now - origin) / 1000));
+  return (
+    <div className={styles.processing} role="status" aria-live="polite">
+      <Spinner size={22} label="" />
+      <div>
+        <strong>AI is reading the document… <span className={styles.elapsed}>{seconds} s</span></strong>
+        Usually 7–30 seconds. This page updates by itself, and nothing is recorded until you confirm.
+      </div>
+    </div>
+  );
+}
+
 const PREVIEWABLE_IMAGES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
 /** Save a Blob under a name (no dependency). */

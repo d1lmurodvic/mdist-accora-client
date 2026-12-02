@@ -121,7 +121,7 @@ export function useConfirmAsInvoice(id) {
 }
 
 /** Badge text for a document not yet recorded. */
-export const STATUS_LABEL = { processing: 'Reading', ready: 'Ready to review', failed: 'Needs manual entry' };
+export const STATUS_LABEL = { processing: 'AI reading…', ready: 'Ready to review', failed: 'Needs manual entry' };
 /** Filter text: the server filters on the reading status, recorded or not. */
 export const FILTER_LABEL = { processing: 'Reading', ready: 'Read', failed: 'Not read' };
 export const FAILURE_LABEL = {

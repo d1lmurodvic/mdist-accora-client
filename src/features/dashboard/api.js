@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../../lib/api/client.js';
 import { PERIOD_PRESETS } from '../../components/ui/DateRangeSelector.jsx';
@@ -36,5 +36,14 @@ export function useLoadDemoData() {
   return useMutation({
     mutationFn: async () => api.post('/companies/current/demo-data', {}),
     onSuccess: () => queryClient.invalidateQueries(),
+  });
+}
+
+/** GET /dashboard: headline figures for the period (cash, income, expenses, net result). */
+export function useDashboard(period) {
+  return useQuery({
+    queryKey: ['dashboard', 'home', period],
+    queryFn: async ({ signal }) => (await api.get('/dashboard', { query: period, signal })).data,
+    placeholderData: keepPreviousData,
   });
 }

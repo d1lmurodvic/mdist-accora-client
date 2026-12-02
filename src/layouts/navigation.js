@@ -1,6 +1,8 @@
-import { FileText, FileScan, LayoutDashboard, LineChart, Receipt } from 'lucide-react';
+import {
+  Calculator, FileText, FileScan, LayoutDashboard, LineChart, Receipt, Settings, Sparkles, UserCheck,
+} from 'lucide-react';
 
-/** Shared MVP navigation for desktop and mobile. */
+/** Shared navigation for desktop and mobile (mobile: primary items in the bottom bar, the rest in "More"). */
 export const NAV_GROUPS = [
   { id: 'overview', label: null, items: [{ to: '/app/dashboard', label: 'Overview', icon: LayoutDashboard }] },
   { id: 'manage', label: 'Workspace', items: [
@@ -9,9 +11,22 @@ export const NAV_GROUPS = [
     { to: '/app/invoices', label: 'Invoices', icon: FileText },
     { to: '/app/reports', label: 'Reports', icon: LineChart },
   ] },
+  { id: 'insight', label: 'Insights', items: [
+    { to: '/app/intelligence', label: 'Intelligence', icon: Sparkles },
+    { to: '/app/tax', label: 'Tax', icon: Calculator },
+    { to: '/app/accountant', label: 'Accountant', icon: UserCheck },
+  ] },
+  { id: 'account', label: 'Account', items: [
+    { to: '/app/settings', label: 'Settings', icon: Settings },
+  ] },
 ];
 export const NAV_ITEMS = NAV_GROUPS.flatMap((group) => group.items);
 export const MOBILE_PRIMARY = ['/app/dashboard', '/app/documents', '/app/transactions', '/app/invoices'];
+
+/** Pages outside the menu that still get a real header title. */
+const EXTRA_TITLES = [{ to: '/app/notifications', label: 'Notifications' }];
+
 export function titleFor(pathname) {
-  return NAV_ITEMS.find((item) => pathname === item.to || pathname.startsWith(item.to + '/'))?.label ?? 'Accora';
+  if (/^\/app\/documents\/[^/]+/.test(pathname)) return 'Review document';
+  return [...NAV_ITEMS, ...EXTRA_TITLES].find((item) => pathname === item.to || pathname.startsWith(item.to + '/'))?.label ?? 'Accora';
 }

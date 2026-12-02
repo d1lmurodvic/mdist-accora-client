@@ -4,7 +4,7 @@ import { FilePlus2, ReceiptText, RefreshCw, Trash2 } from 'lucide-react';
 import { PageHeader } from '../../components/ui/Page.jsx';
 import { Card, CardHeader } from '../../components/ui/Card.jsx';
 import { Button } from '../../components/ui/Button.jsx';
-import { Alert, ErrorState, PageSkeleton, Spinner } from '../../components/ui/Feedback.jsx';
+import { Alert, ErrorState, PageSkeleton } from '../../components/ui/Feedback.jsx';
 import { ConfirmDialog } from '../../components/ui/Overlay.jsx';
 import { CapabilityBadge } from '../../components/finance/Finance.jsx';
 import { useToast } from '../../providers/ToastProvider.jsx';
@@ -16,7 +16,7 @@ import { InvoiceForm } from '../../features/invoices/InvoiceForm.jsx';
 import {
   FAILURE_LABEL, formatBytes, useConfirmAsInvoice, useConfirmAsTransaction, useDeleteDocument, useDocument, useExtractDocument, useReaderCapability,
 } from '../../features/documents/api.js';
-import { DocumentStatus, ExtractedFields, FilePreview, invoicePrefill, transactionPrefill } from '../../features/documents/Review.jsx';
+import { AiReading, DocumentStatus, ExtractedFields, FilePreview, invoicePrefill, transactionPrefill } from '../../features/documents/Review.jsx';
 import styles from '../../features/documents/Documents.module.css';
 
 /** Where the document stands, in words, and what was created from it. */
@@ -35,12 +35,7 @@ function StatusCard({ document: doc, capability }) {
       </Alert>
     );
   } else if (doc.status === 'processing') {
-    body = (
-      <div className={styles.processing} role="status">
-        <Spinner size={22} label="" />
-        <div><strong>Reading the document…</strong>This page updates by itself. Nothing is recorded until you confirm.</div>
-      </div>
-    );
+    body = <AiReading />;
   } else if (doc.status === 'failed') {
     body = (
       <Alert tone="warning" title={FAILURE_LABEL[doc.failure?.code] ?? 'The document could not be read'}>

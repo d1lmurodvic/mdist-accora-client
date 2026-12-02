@@ -82,6 +82,7 @@
 
 .processing { display: flex; align-items: center; gap: var(--space-3); font: var(--text-body-sm); }
 .processing strong { display: block; font: var(--text-h3); color: var(--color-text-primary); }
+.elapsed { font: var(--text-body-sm); font-weight: 600; color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
 .statusRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
 
 .fields { display: flex; flex-direction: column; margin: 0; }
